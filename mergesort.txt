@@ -1,0 +1,50 @@
+private void MergeSort(int[] arr) {
+    System.out.println("Original Array: " + java.util.Arrays.toString(arr));
+    mergeSortHelper(arr, 0, arr.length - 1);
+    System.out.println("Sorted Array: " + java.util.Arrays.toString(arr));
+}
+private void mergeSortHelper(int[] arr, int left, int right) {
+    if (left < right) {
+        int mid = (left + right) / 2;
+        System.out.println("Divide: Sorting left half [" + left + " to " + mid + "]");
+        mergeSortHelper(arr, left, mid);
+        System.out.println("Divide: Sorting right half [" + (mid + 1) + " to " + right + "]");
+        mergeSortHelper(arr, mid + 1, right);
+        System.out.println("Merge: Combining [" + left + " to " + mid + "] and [" + (mid + 1) + " to " + right + "]");
+        merge(arr, left, mid, right);
+        System.out.println("Array after merge: " + java.util.Arrays.toString(arr));
+    }
+}
+private void merge(int[] arr, int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+    int[] leftArray = new int[n1];
+    int[] rightArray = new int[n2];
+    System.arraycopy(arr, left, leftArray, 0, n1);
+    System.arraycopy(arr, mid + 1, rightArray, 0, n2);
+    int i = 0, j = 0, k = left;
+    while (i < n1 && j < n2) {
+        if (leftArray[i] <= rightArray[j]) {
+            arr[k] = leftArray[i];
+            System.out.println("Insert " + leftArray[i] + " at position " + k);
+            i++;
+        } else {
+            arr[k] = rightArray[j];
+            System.out.println("Insert " + rightArray[j] + " at position " + k);
+            j++;
+        }
+        k++;
+    }
+    while (i < n1) {
+        arr[k] = leftArray[i];
+        System.out.println("Insert remaining " + leftArray[i] + " from leftArray at position " + k);
+        i++;
+        k++;
+    }
+    while (j < n2) {
+        arr[k] = rightArray[j];
+        System.out.println("Insert remaining " + rightArray[j] + " from rightArray at position " + k);
+        j++;
+        k++;
+    }
+}

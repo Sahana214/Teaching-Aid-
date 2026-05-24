@@ -1,0 +1,42 @@
+private void QuickSort(int[] arr) 
+{
+    System.out.println("Original Array: " + java.util.Arrays.toString(arr));
+    quickSortHelper(arr, 0, arr.length - 1);
+    System.out.println("Sorted Array: " + java.util.Arrays.toString(arr));
+}
+private void quickSortHelper(int[] arr, int low, int high) 
+{
+    if (low < high) 
+    {
+        int pivotIndex = partition(arr, low, high);
+        System.out.println("Pivot chosen: " + arr[pivotIndex] + " at position " + pivotIndex);
+        System.out.println("Array after partition: " + java.util.Arrays.toString(arr));
+        System.out.println("Sorting left subarray [" + low + " to " + (pivotIndex - 1) + "]");
+        quickSortHelper(arr, low, pivotIndex - 1);
+        System.out.println("Sorting right subarray [" + (pivotIndex + 1) + " to " + high + "]");
+        quickSortHelper(arr, pivotIndex + 1, high);
+    }
+}
+private int partition(int[] arr, int low, int high) 
+{
+    int pivot = arr[high]; // Choose the last element as pivot
+    System.out.println("Pivot: " + pivot);
+    int i = low - 1;
+    for (int j = low; j < high; j++) 
+    {
+        System.out.println("Comparing " + arr[j] + " with pivot " + pivot);
+        if (arr[j] < pivot) 
+        {
+            i++;
+            System.out.println("Swapping " + arr[i] + " and " + arr[j]);
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+    System.out.println("Placing pivot " + pivot + " at position " + (i + 1));
+    int temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+    return i + 1;
+}

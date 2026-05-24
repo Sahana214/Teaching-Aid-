@@ -1,0 +1,30 @@
+public void SelectionSort(int[] arr) 
+{
+    int n = arr.length;
+    for (int i = 0; i < n - 1; i++) 
+    {
+        int minIndex = i;
+        System.out.println("\nPass " + (i + 1) + ":");
+        for (int j = i + 1; j < n; j++) 
+        {
+            System.out.println("Comparing " + arr[minIndex] + " and " + arr[j]);
+            if (arr[j] < arr[minIndex]) 
+            {
+                minIndex = j;
+            }
+        }
+        if (minIndex != i) 
+        {
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+            System.out.println("Swapped: " + arr[i] + " and " + arr[minIndex]);
+            swap(arr, i, minIndex);
+        } 
+        else 
+        {
+            System.out.println("No swap");
+        }
+        System.out.println("Array: " + arr);
+    }
+}

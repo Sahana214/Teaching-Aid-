@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.effect.ColorAdjust?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.Button?>
+
+<AnchorPane fx:id="initialpane"
+            prefHeight="900.0"
+            prefWidth="1850.0"
+            xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="MainSceneController">   
+
+    <children>
+
+        <!-- MAIN INTERFACE -->
+        <AnchorPane fx:id="maininterface"
+                    prefHeight="900.0"
+                    prefWidth="1850.0"
+                    visible="true"
+                    AnchorPane.topAnchor="0.0"
+                    AnchorPane.bottomAnchor="0.0"
+                    AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0">
+
+            <children>
+
+                <VBox alignment="TOP_CENTER"
+                      spacing="40"
+                      AnchorPane.topAnchor="20"
+                      AnchorPane.leftAnchor="0"
+                      AnchorPane.rightAnchor="0"
+                      AnchorPane.bottomAnchor="0">
+
+                    <!-- Title -->
+                    <Label text="Teaching Aid Tool" textFill="RED">
+                        <font>
+                            <Font name="System Bold" size="130.0" />
+                        </font>
+                    </Label>
+
+                    <!-- Categories -->
+                    <HBox alignment="CENTER" spacing="250">
+                        <Label text="DSA Operations" textFill="#655858">
+                            <font><Font name="Cooper Black" size="45.0"/></font>
+                        </Label>
+                        <Label text="Sorting Techniques" textFill="#655858">
+                            <font><Font name="Cooper Black" size="45.0"/></font>
+                        </Label>
+                        <Label text="Searching Techniques" textFill="#655858">
+                            <font><Font name="Cooper Black" size="45.0"/></font>
+                        </Label>
+                    </HBox>
+
+                    <!-- Images + Buttons -->
+                    <HBox alignment="CENTER" spacing="260">
+
+                        <VBox alignment="CENTER" spacing="10">
+                            <ImageView fitHeight="500" fitWidth="350" preserveRatio="true">
+                                 <VBox.margin>
+                                    <Insets bottom="40"/>
+                                 </VBox.margin>
+                                <image><Image url="@dsa.png" /></image>
+                            </ImageView>
+                            <Button fx:id="dsabutton" text="Learn DSA" textFill="#ff1ab3">
+                                <font><Font name="System Bold Italic" size="20"/></font>
+                            </Button>
+                        </VBox>
+
+                        <VBox alignment="CENTER" spacing="10">
+                            <ImageView fitHeight="500" fitWidth="500" preserveRatio="true">
+                                <VBox.margin>
+                                    <Insets bottom="40"/>
+                                 </VBox.margin>
+                                <image><Image url="@sorting.png" /></image>
+                            </ImageView>
+                            <Button fx:id="sortbutton" text="Learn Sorting"
+                                    textFill="#1a00ff"
+                                    onAction="#OnSortButtonClick">
+                                <font><Font name="System Bold Italic" size="20"/></font>
+                            </Button>
+                        </VBox>
+
+                        <VBox alignment="CENTER" spacing="10">
+                            <ImageView fitHeight="500" fitWidth="500" preserveRatio="true">
+                                <VBox.margin>
+                                    <Insets bottom="40"/>
+                                 </VBox.margin>
+                                <image><Image url="@search.jpg" /></image>
+                            </ImageView>
+                            <Button fx:id="searchbutton" text="Learn Searching" textFill="#ff2fcb">
+                                <font><Font name="System Bold Italic" size="20"/></font>
+                            </Button>
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+            </children>
+        </AnchorPane>
+
+        <!-- SORTING PANE -->
+        <AnchorPane fx:id="root2pane"
+                    prefHeight="900.0"
+                    prefWidth="1850.0"
+                    visible="false">
+
+            <children>
+
+                <Label alignment="CENTER"
+                       layoutX="511.0"
+                       layoutY="37.0"
+                       prefHeight="62.0"
+                       prefWidth="828.0"
+                       text="TEACHING AID FOR SORTING TECHNIQUES"
+                       textFill="RED">
+                    <font><Font name="System Bold" size="38.0"/></font>
+                </Label>
+
+                <Text text="Select the required algorithm on which you want to perform the sorting operations"
+                      fill="#2d00ff"
+                      AnchorPane.leftAnchor="62.0"
+                      AnchorPane.topAnchor="146.0">
+                    <font><Font size="24.0"/></font>
+                </Text>
+
+                <ImageView fitHeight="205.0"
+                           fitWidth="656.0"
+                           preserveRatio="true"
+                           AnchorPane.rightAnchor="156.0"
+                           AnchorPane.topAnchor="105.0">
+                    <image><Image url="@teachimg.jpeg" /></image>
+                </ImageView>
+
+                <Button fx:id="backtomain"
+                        layoutX="280.0"
+                        layoutY="220.0"
+                        text="Back To Main"
+                        textFill="#ff0000"
+                        onAction="#backtomain" />
+
+                <MenuBar layoutX="422.0" layoutY="220.0">
+                    <menus>
+                        <Menu text="Menu">
+                            <items>
+                                <MenuItem text="Bubble Sort" onAction="#OnBubSortClick"/>
+                                <MenuItem text="Selection Sort" onAction="#OnSelSortClick"/>
+                                <MenuItem text="Insertion Sort" onAction="#OnInsSortClick"/>
+                                <MenuItem text="Merge Sort" onAction="#OnMerSortClick"/>
+                                <MenuItem text="Quick Sort" onAction="#OnQuiSortClick"/>
+                                <MenuItem text="Close"/>
+                            </items>
+                        </Menu>
+                    </menus>
+                </MenuBar>
+
+                <AnchorPane fx:id="inputPane"
+                            AnchorPane.topAnchor="269.0"
+                            prefHeight="648.0"
+                            prefWidth="1000.0" />
+
+                <ScrollPane fx:id="scroll"
+                            AnchorPane.topAnchor="374.0"
+                            layoutX="806.0"
+                            prefHeight="481.0"
+                            prefWidth="525.0">
+                    <content>
+                        <AnchorPane fx:id="computation"
+                                    prefHeight="1500.0"
+                                    prefWidth="700.0" />
+                    </content>
+                </ScrollPane>
+
+                <ScrollPane fx:id="scroll1"
+                            AnchorPane.topAnchor="374.0"
+                            layoutX="1358.0"
+                            prefHeight="481.0"
+                            prefWidth="485.0">
+                    <content>
+                        <AnchorPane fx:id="code"
+                                    prefHeight="1500.0"
+                                    prefWidth="1000.0" />
+                    </content>
+                </ScrollPane>
+
+            </children>
+        </AnchorPane>
+
+    </children>
+</AnchorPane>

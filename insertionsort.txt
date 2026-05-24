@@ -1,0 +1,22 @@
+private void InsertionSort(int[] arr) 
+{
+    int numberOfElements = arr.length;
+    for (int i = 1; i < numberOfElements; i++) 
+    {
+        int key = arr[i];
+        int j = i - 1;
+        System.out.println("Pass " + i + ": Insert element " + key);
+        while (j >= 0 && arr[j] > key) 
+        {
+            System.out.println("Comparing " + key + " with " + arr[j]);
+            arr[j + 1] = arr[j];
+            System.out.println("Shifting " + arr[j] + " to the right");
+            j--;
+        }
+        arr[j + 1] = key;
+        System.out.println("Inserted " + key + " at position " + (j + 1));
+        System.out.println("Array after insertion: " + java.util.Arrays.toString(arr));
+        System.out.println();
+    }
+    System.out.println("Sorted Array: " + java.util.Arrays.toString(arr));
+}
